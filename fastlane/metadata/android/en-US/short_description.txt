@@ -1,1 +1,1 @@
-A FOSS continuation of Hide My Applist project with bunch of new features.
+A fork of HMA-OSS (Hide My Applist) with extra fixes and improvements.

@@ -61,18 +61,23 @@ fun getUncommittedSuffix(): String {
     return "$returnedVal+${result.count { it == '\n' } + 1}"
 }
 
+// Manual release version. Bump it when starting a new release and add a matching
+// "## HMA-TS v<verName>" section to CHANGELOG.md: the release workflow uses that
+// section as the release description.
+val verName = "1.0.0"
+
 val gitVersionName: String get() {
     val suffix = getUncommittedSuffix()
 
     return suffix.ifEmpty {
-        "oss-$gitCommitCountAfterOss"
+        "$verName-$gitCommitCountAfterOss"
     }
 }
 
 val gitCommitCount = "git rev-list refs/remotes/origin/master --count".execute().toInt()
 
-// 432 is the count of commits before license changed
-val gitCommitCountAfterOss = gitCommitCount - 432
+// 678 is the commit count of the upstream HMA-OSS base this fork started from
+val gitCommitCountAfterOss = gitCommitCount - 678
 
 val minSdkVer = 29
 extra["minSdkVer"] = minSdkVer
@@ -99,7 +104,7 @@ extra["configVerCode"] = configVerCode
 val minBackupVerCode = 65
 extra["minBackupVerCode"] = minBackupVerCode
 
-val appPackageName = "org.frknkrc44.hma_oss"
+val appPackageName = "io.github.tsukiinome.hma_ts"
 extra["appPackageName"] = appPackageName
 
 val localBuild = localProperties.getProperty("localBuild", "false") == "true"

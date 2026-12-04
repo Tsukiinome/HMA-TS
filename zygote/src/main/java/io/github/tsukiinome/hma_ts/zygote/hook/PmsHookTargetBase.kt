@@ -1,0 +1,61 @@
+package io.github.tsukiinome.hma_ts.zygote.hook
+
+import android.content.pm.IPackageManager
+import icu.nullptr.hidemyapplist.common.Constants
+import io.github.tsukiinome.hma_ts.zygote.service.HookData
+import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
+import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logI
+import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logV
+import java.util.concurrent.atomic.AtomicReference
+
+abstract class PmsHookTargetBase : IFrameworkHook {
+
+    @PublishedApi
+    internal val lastFilteredApp: AtomicReference<String?> = AtomicReference(null)
+
+    inline fun applyPackageHiding(
+        methodName: String,
+        hookData: HookData,
+        crossinline findCallingUid: () -> Int?,
+        crossinline findTargetApp: () -> String?,
+        crossinline findCallingApps: (IPackageManager, Int) -> Array<String>?,
+        valueForHiding: Any?,
+    ) = applyPackageHidingLambda(
+        methodName,
+        hookData,
+        findCallingUid,
+        findTargetApp,
+        findCallingApps,
+    ) { valueForHiding }
+
+    inline fun applyPackageHidingLambda(
+        methodName: String,
+        hookData: HookData,
+        findCallingUid: () -> Int?,
+        findTargetApp: () -> String?,
+        findCallingApps: (IPackageManager, Int) -> Array<String>?,
+        generateValueForHiding: () -> Any?,
+    ) {
+        val callingUid = findCallingUid()
+        if (callingUid == null || callingUid == Constants.UID_SYSTEM) return
+
+        val targetApp = findTargetApp() ?: return
+        logV(TAG) { "@$methodName incoming query: $callingUid => $targetApp" }
+        if (dataHolder.shouldHideFromUid(callingUid, targetApp) == true) {
+            hookData.result = generateValueForHiding()
+            service.increasePMFilterCount(callingUid)
+            logD(TAG) { "@$methodName caller cache: $callingUid, target: $targetApp" }
+            return
+        }
+        val callingApps = findCallingApps(pms, callingUid)
+        val caller = callingApps?.firstOrNull { service.shouldHide(it, targetApp) }
+        if (caller != null) {
+            logD(TAG) { "@$methodName caller: $callingUid $caller, target: $targetApp" }
+            hookData.result = generateValueForHiding()
+            val last = lastFilteredApp.getAndSet(caller)
+            if (last != caller) logI(TAG) { "@$methodName: query from $caller" }
+            dataHolder.putShouldHideUidCache(callingUid, caller, targetApp)
+            service.increasePMFilterCount(caller)
+        }
+    }
+}

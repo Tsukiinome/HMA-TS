@@ -23,8 +23,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import org.frknkrc44.hma_oss.BuildConfig
-import org.frknkrc44.hma_oss.R
+import io.github.tsukiinome.hma_ts.BuildConfig
+import io.github.tsukiinome.hma_ts.R
 import java.text.Collator
 
 object PackageHelper {

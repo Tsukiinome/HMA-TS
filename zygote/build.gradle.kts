@@ -83,13 +83,13 @@ abstract class GenerateSignInfoTask : DefaultTask() {
             keyAlias.orNull,
         )
 
-        val outSrc = outputDir.get().file("org/frknkrc44/hma_oss/zygote/Magic.java").asFile
+        val outSrc = outputDir.get().file("io/github/tsukiinome/hma_ts/zygote/Magic.java").asFile
         outSrc.parentFile.mkdirs()
 
         val bytes = certificateInfo.certificate.encoded
         outSrc.writeText(
             buildString {
-                appendLine("package org.frknkrc44.hma_oss.zygote;")
+                appendLine("package io.github.tsukiinome.hma_ts.zygote;")
                 appendLine("public final class Magic {")
                 appendLine("public static final byte[] magicNumbers = {")
                 appendLine(bytes.joinToString(",") { it.toString() })
@@ -142,13 +142,13 @@ zygisk {
     packages(ZygoteLoader.PACKAGE_SYSTEM_SERVER)
 
     // module properties
-    id = "hma_oss_zygisk"
-    name = "HMA-OSS Zygisk"
-    author = "frknkrc44"
-    description = "A Zygisk backend for HMA-OSS"
-    entrypoint = "org.frknkrc44.hma_oss.zygote.ZygoteEntry"
+    id = "hma_ts_zygisk"
+    name = "HMA-TS Zygisk"
+    author = "Tsukiinome (based on frknkrc44 HMA-OSS)"
+    description = "A Zygisk backend for HMA-TS"
+    entrypoint = "io.github.tsukiinome.hma_ts.zygote.ZygoteEntry"
     archiveName = "${rootProject.name}-ZYGISK-${android.defaultConfig.versionName}"
-    updateJson = "https://furkank.net/hma_oss_update_checker.json"
+    updateJson = "https://raw.githubusercontent.com/Tsukiinome/HMA-TS/master/update.json"
     isAddVariantToArchiveName = true
 }
 

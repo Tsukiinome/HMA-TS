@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Build
 import android.os.SystemProperties
 import icu.nullptr.hidemyapplist.common.Utils.isPackageAvailable
-import org.frknkrc44.hma_oss.common.BuildConfig
+import io.github.tsukiinome.hma_ts.common.BuildConfig
 
 object OSUtils {
     private val PACKAGES_TO_CHECK = listOf(
@@ -19,7 +19,7 @@ object OSUtils {
         val isHOS = SystemProperties.get("ro.mi.os.version.incremental").isNotBlank()
         val isMIUI = pkgMgr.isPackageAvailable("com.miui.system")
 
-        append("HMA-OSS Log")
+        append("HMA-TS Log")
         append("\nApp version: ")
         append("${BuildConfig.APP_VERSION_NAME} (${BuildConfig.APP_VERSION_CODE})")
         append("\nService version: ")

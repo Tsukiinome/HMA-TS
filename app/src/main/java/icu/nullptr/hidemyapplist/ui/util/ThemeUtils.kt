@@ -13,8 +13,8 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.color.DynamicColors
 import icu.nullptr.hidemyapplist.MyApp.Companion.hmaApp
 import icu.nullptr.hidemyapplist.service.PrefManager
-import org.frknkrc44.hma_oss.R
-import org.frknkrc44.hma_oss.ui.util.FixedSizeDrawable
+import io.github.tsukiinome.hma_ts.R
+import io.github.tsukiinome.hma_ts.ui.util.FixedSizeDrawable
 
 object ThemeUtils {
     private val colorThemeMap = mapOf(

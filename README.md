@@ -1,39 +1,28 @@
 <div align="center">
-  <h2>HMA-OSS</h2>
+  <h2>HMA-TS</h2>
 
-  <img src="HideMyAss-OSS.svg" alt="HMA-OSS Logo" style="max-width:360px;width:60%;height:auto;">
+  <img src="HideMyAss-OSS.svg" alt="HMA-TS Logo" style="max-width:360px;width:60%;height:auto;">
 
   <p>
-    <a href="https://github.com/frknkrc44/HMA-OSS" style="text-decoration:none">
-      <img src="https://img.shields.io/github/stars/frknkrc44/HMA-OSS?label=Stars&logo=github">
+    <a href="https://github.com/Tsukiinome/HMA-TS" style="text-decoration:none">
+      <img src="https://img.shields.io/github/stars/Tsukiinome/HMA-TS?label=Stars&logo=github">
     </a>
-    <a href="https://github.com/frknkrc44/HMA-OSS/actions" style="text-decoration:none">
-      <img src="https://img.shields.io/github/actions/workflow/status/frknkrc44/HMA-OSS/main.yml?branch=master&logo=github">
+    <a href="https://github.com/Tsukiinome/HMA-TS/actions" style="text-decoration:none">
+      <img src="https://img.shields.io/github/actions/workflow/status/Tsukiinome/HMA-TS/main.yml?branch=master&logo=github">
     </a>
-    <a href="https://github.com/frknkrc44/HMA-OSS/releases/latest" style="text-decoration:none">
-      <img src="https://img.shields.io/github/v/release/frknkrc44/HMA-OSS?label=Release">
+    <a href="https://github.com/Tsukiinome/HMA-TS/releases/latest" style="text-decoration:none">
+      <img src="https://img.shields.io/github/v/release/Tsukiinome/HMA-TS?label=Release">
     </a>
-    <a href="https://github.com/frknkrc44/HMA-OSS/releases/latest" style="text-decoration:none">
-      <img src="https://img.shields.io/github/downloads/frknkrc44/HMA-OSS/total">
+    <a href="https://github.com/Tsukiinome/HMA-TS/releases/latest" style="text-decoration:none">
+      <img src="https://img.shields.io/github/downloads/Tsukiinome/HMA-TS/total">
     </a>
-    <a href="https://t.me/aerathfuns" style="text-decoration:none">
-      <img src="https://img.shields.io/badge/Telegram-Channel-blue.svg?logo=telegram">
-    </a>
-    <a href="https://choosealicense.com/licenses/gpl-3.0/" style="text-decoration:none">
-      <img src="https://img.shields.io/github/license/frknkrc44/HMA-OSS?label=License">
+    <a href="LICENSE.md" style="text-decoration:none">
+      <img src="https://img.shields.io/badge/License-AGPL--3.0-blue">
     </a>
   </p>
 </div>
 
 ---
-
-- **English**
-- [中文（简体）](README_zh_CN.md)
-- [Türkçe](README_tr.md)
-- [日本語](README_ja.md)
-- [Indonesia](README_id.md)
-- [Português](README_pt.md)
-- [Français](README_fr.md)
 
 ## About this module
 
@@ -41,14 +30,27 @@ Although it's bad practice to detect the installation of specific apps, not ever
 
 Additionally, some apps use various loopholes to acquire your app list, in order to use it as fingerprinting data or for other nefarious purposes.
 
-This module can work as an Zygisk module to hide apps or reject app list requests.
+This module works as a Zygisk module to hide apps or reject app list requests.
 
-## About HMA-OSS
+## About HMA-TS
 
-https://github.com/frknkrc44/HMA-OSS/wiki
+HMA-TS is a fork of [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) by frknkrc44, which itself continues the open-source [Hide My Applist](https://github.com/Dr-TSNG/Hide-My-Applist) by Dr-TSNG (AGPL-3.0) after the original project stopped being open source. This fork stays open source and adds its own fixes and improvements on top.
 
-## I want to contribute translation
-You can contribute translation [here](https://crowdin.com/project/frknkrc44-hma-oss).
+- It has its own package name (`io.github.tsukiinome.hma_ts`) and module id (`hma_ts_zygisk`). Do not run it together with HMA-OSS, HMA or HMAL: uninstall those first.
+- Releases, the in-app update check and the module update channel all come from this repository.
+- Every release description is the matching `## HMA-TS v<version>` section of [CHANGELOG.md](CHANGELOG.md), published automatically with each release.
 
-## Update log
-[Reference to the commits page](https://github.com/frknkrc44/HMA-OSS/commits)
+Feature documentation is shared with the base project: https://github.com/frknkrc44/HMA-OSS/wiki
+
+## Requirements
+
+- Android 10 or newer (API 29+)
+- Root with Zygisk (for example KernelSU or Magisk with Zygisk, ReZygisk, ZygiskNext)
+
+## Credits
+
+See [CREDITS.md](CREDITS.md). Thanks to frknkrc44 and every HMA-OSS contributor, to Dr-TSNG and the original Hide My Applist contributors, and to all translators.
+
+## License
+
+[AGPL-3.0](LICENSE.md), same as the projects this fork is based on.

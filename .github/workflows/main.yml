@@ -8,6 +8,7 @@ on:
       - '.github/workflows/issue.yml'
       - '.github/workflows/pull_request.yml'
       - 'fastlane/**'
+      - 'update.json'
       - '**.md'
 
   # Allows you to run this workflow manually from the Actions tab
@@ -19,6 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: write
+    env:
+      HAS_KEY: ${{ secrets.KEY_STORE != '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -41,17 +44,35 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Write key
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+      - name: Prepare local.properties
+        run: echo officialBuild=true > local.properties
+
+      - name: Write signing key
+        if: env.HAS_KEY == 'true'
+        env:
+          KEY_STORE: ${{ secrets.KEY_STORE }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          ALIAS_KEY_PASSWORD: ${{ secrets.ALIAS_KEY_PASSWORD }}
         run: |
-          echo officialBuild=true >> local.properties
-          echo storePassword='${{ secrets.KEY_STORE_PASSWORD }}' >> local.properties
-          echo keyAlias='${{ secrets.ALIAS }}' >> local.properties
-          echo keyPassword='${{ secrets.ALIAS_KEY_PASSWORD }}' >> local.properties
-          echo fileDir=`pwd`/key.jks >> local.properties
-          echo crowdinProjectId='${{ secrets.CROWDIN_PROJECT_ID }}' >> local.properties
-          echo crowdinApiKey='${{ secrets.CROWDIN_LIST_MEMBERS_API_TOKEN }}' >> local.properties
-          echo "${{ secrets.KEY_STORE }}" | base64 --decode > key.jks
+          echo "$KEY_STORE" | base64 --decode > key.jks
+          {
+            echo "storePassword=$KEY_STORE_PASSWORD"
+            echo "keyAlias=$ALIAS"
+            echo "keyPassword=$ALIAS_KEY_PASSWORD"
+            echo "fileDir=$(pwd)/key.jks"
+          } >> local.properties
+
+      # Without the KEY_STORE secrets the build falls back to the debug key,
+      # so forks and first runs still produce a working (but differently signed) build.
+      - name: Create debug keystore
+        if: env.HAS_KEY != 'true'
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f ~/.android/debug.keystore ]
+          then
+            keytool -genkey -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
       - name: Cache gradle
         uses: actions/cache@v6
@@ -86,7 +107,7 @@ jobs:
           echo "debugName=$(ls zygote/build/outputs/magisk/debug/*.zip | awk -F '(/|.zip)' '{print $6}')" >> $GITHUB_OUTPUT
           echo "releaseFile=$(ls zygote/build/outputs/magisk/release/*.zip)" >> $GITHUB_OUTPUT
           echo "debugFile=$(ls zygote/build/outputs/magisk/debug/*.zip)" >> $GITHUB_OUTPUT
-          echo "ossNum=$(ls app/build/outputs/apk/debug/*.apk | awk -F '(/|.apk)' '{print $6}' | cut -f4 -d'-')" >> $GITHUB_OUTPUT
+          echo "tsNum=$(ls app/build/outputs/apk/debug/*.apk | awk -F '(/|.apk)' '{print $6}' | cut -f4 -d'-')" >> $GITHUB_OUTPUT
 
       - name: Upload release
         uses: actions/upload-artifact@v7
@@ -108,28 +129,60 @@ jobs:
           name: ${{ steps.buildModule.outputs.debugName }}
           path: ${{ steps.buildModule.outputs.debugFile }}
 
-      - name: Upload to GitHub release
-        uses: softprops/action-gh-release@v3
-        with:
-          fail_on_unmatched_files: true
-          token: ${{ secrets.GITHUB_TOKEN }}
-          name: oss-${{ steps.buildModule.outputs.ossNum }}
-          body: ${{ github.event.head_commit.message }}
-          files: |
-            ${{ steps.buildModule.outputs.releaseFile }}
-            ${{ steps.buildModule.outputs.debugFile }}
-            ${{ steps.buildAPK.outputs.translatorsJson }}
-          tag_name: oss-${{ steps.buildModule.outputs.ossNum }}
-
-      - name: Post to channel
-        if: ${{ github.event_name != 'pull_request' && success() && github.ref == 'refs/heads/master' }}
-        env:
-          CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL }}
-          BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      - name: Read version
+        id: ver
         run: |
-          export release=${{ steps.buildModule.outputs.releaseFile }}
-          export debug=${{ steps.buildModule.outputs.debugFile }}
-          ESCAPED=`python3 -c 'import json,os,urllib.parse; msg = json.dumps(os.environ["COMMIT_MESSAGE"]); print(urllib.parse.quote(msg if len(msg) <= 1024 else json.dumps(os.environ["COMMIT_URL"])))'`
-          curl -v "https://api.telegram.org/bot${BOT_TOKEN}/sendMediaGroup?chat_id=${CHANNEL_ID}&media=%5B%7B%22type%22:%22document%22,%20%22media%22:%22attach://release%22%7D,%7B%22type%22:%22document%22,%20%22media%22:%22attach://debug%22,%22caption%22:${ESCAPED}%7D%5D"  -F release="@$release" -F debug="@$debug"
+          ver=$(grep 'val verName' build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          echo "name=${ver}" >> "$GITHUB_OUTPUT"
+          echo "tag=${ver}-${{ steps.buildModule.outputs.tsNum }}" >> "$GITHUB_OUTPUT"
+
+      - name: Extract changelog
+        env:
+          VER: ${{ steps.ver.outputs.name }}
+        run: |
+          awk -v ver="$VER" '$0 == "## HMA-TS v" ver {flag=1; next} /^## HMA-TS v/ {if (flag) exit} flag' CHANGELOG.md > release_notes.md
+          if [ ! -s release_notes.md ]
+          then
+            echo "No changelog entry found for v${VER}." > release_notes.md
+          fi
+          cat release_notes.md
+
+      - name: Create release
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+          RELEASE_FILE: ${{ steps.buildModule.outputs.releaseFile }}
+          DEBUG_FILE: ${{ steps.buildModule.outputs.debugFile }}
+          TRANSLATORS_JSON: ${{ steps.buildAPK.outputs.translatorsJson }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          FILES=("$RELEASE_FILE" "$DEBUG_FILE")
+          [ -n "$TRANSLATORS_JSON" ] && FILES+=("$TRANSLATORS_JSON")
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            --title "$TAG" \
+            --target "$GITHUB_SHA" \
+            --latest \
+            --notes-file release_notes.md \
+            "${FILES[@]}"
+
+      # Keeps the Magisk/KSU module update channel in sync with the release.
+      # Pushes made with GITHUB_TOKEN do not trigger new workflow runs.
+      - name: Bump update.json
+        if: github.ref == 'refs/heads/master'
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+          RELEASE_FILE: ${{ steps.buildModule.outputs.releaseFile }}
+        run: |
+          VERCODE=$(( $(git rev-list HEAD --count) + 0x6f7373 ))
+          ZIP_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/$(basename "$RELEASE_FILE")"
+          jq --arg v "$TAG" --argjson c "$VERCODE" --arg z "$ZIP_URL" \
+            '.version = $v | .versionCode = $c | .zipUrl = $z' update.json > update.json.tmp
+          mv update.json.tmp update.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          git diff --cached --quiet || {
+            git commit -m "chore(release): bump update.json to $TAG [skip ci]"
+            git pull --rebase origin master
+            git push origin HEAD:master
+          }

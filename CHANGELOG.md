@@ -1,0 +1,10 @@
+# Changelog
+
+## HMA-TS v1.0.0
+
+First release of HMA-TS, a fork of HMA-OSS (itself a continuation of Hide My Applist) built from the HMA-OSS `future` branch.
+
+- Rebranded: package `io.github.tsukiinome.hma_ts`, module id `hma_ts_zygisk`, its own update channel
+- Includes the unreleased HMA-OSS `future` work: new `checkPermission` and `getAppStandbyBucket(s)` hooks, more PackageManagerNative hooks, literal parsing in ContentProviderHook, universal init for SystemServerHook
+- Includes ImmHook and DpmHook (`getActiveAdmins`) fixes from the same branch
+- Latest HMA-OSS work: ContentProviderHook improvements, new id generation algorithm, `setDeliveryState` fix, ProcessParams wrapper for Android 18

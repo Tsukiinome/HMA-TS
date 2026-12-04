@@ -1,13 +1,13 @@
 package icu.nullptr.hidemyapplist.common
 
-import org.frknkrc44.hma_oss.common.BuildConfig
+import io.github.tsukiinome.hma_ts.common.BuildConfig
 
 object Constants {
     const val PROVIDER_AUTHORITY = "${BuildConfig.APP_PACKAGE_NAME}.ServiceProvider"
     const val GMS_PACKAGE_NAME = "com.google.android.gms"
     const val GSF_PACKAGE_NAME = "com.google.android.gsf"
     const val VENDING_PACKAGE_NAME = "com.android.vending"
-    const val TRANSLATE_URL = "https://crowdin.com/project/frknkrc44-hma-oss"
+    const val TRANSLATE_URL = "https://github.com/Tsukiinome/HMA-TS"
 
     const val UID_SYSTEM = 1000
 
