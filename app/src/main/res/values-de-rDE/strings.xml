@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">Konfiguration von deinstallierten Apps löschen</string>
     <string name="settings_clear_uninstalled_app_configs_summary">Mit dieser Option können Sie eine Konfiguration ohne Reste erstellen, aber Sie müssen Apps neu konfigurieren, wenn Sie sie erneut installiert haben.</string>
     <string name="settings_no_undone_warning">Diese Aktion kann nicht rückgängig gemacht werden.</string>
-    <string name="settings_launcher_icon">Startbildschirm Symbol</string>
     <string name="settings_disable_hooks">Funktionen deaktivieren</string>
     <string name="settings_disable_hooks_summary">Sie können einige Funktionen deaktivieren, wenn sie mit anderen Modulen kollidieren</string>
     <string name="settings_enable_internet">Internetverbindung aktivieren</string>

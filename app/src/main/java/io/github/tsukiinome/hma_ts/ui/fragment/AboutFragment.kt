@@ -22,7 +22,6 @@ import coil3.request.transformations
 import coil3.transform.CircleCropTransformation
 import dev.androidbroadcast.vbpd.viewBinding
 import icu.nullptr.hidemyapplist.common.Constants
-import icu.nullptr.hidemyapplist.data.AppConstants.allAppIcons
 import icu.nullptr.hidemyapplist.service.PrefManager
 import icu.nullptr.hidemyapplist.ui.util.AccessibilityUtils
 import icu.nullptr.hidemyapplist.ui.util.ThemeUtils.attrDrawable
@@ -30,7 +29,6 @@ import icu.nullptr.hidemyapplist.ui.util.ThemeUtils.homeItemBackgroundColor
 import icu.nullptr.hidemyapplist.ui.util.applyPageWindowInsets
 import icu.nullptr.hidemyapplist.ui.util.dpToPx
 import icu.nullptr.hidemyapplist.ui.util.navController
-import icu.nullptr.hidemyapplist.util.PackageHelper.findEnabledAppComponent
 import io.github.tsukiinome.hma_ts.R
 import io.github.tsukiinome.hma_ts.common.BuildConfig
 import io.github.tsukiinome.hma_ts.databinding.FragmentAboutBinding
@@ -60,12 +58,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
                 backgroundTintList = tint
             }
 
-            val activityName = findEnabledAppComponent(requireContext())
-            appIcon.setImageResource(
-                activityName?.let {
-                    allAppIcons.firstOrNull { it.second == activityName.className }?.first
-                } ?: R.mipmap.ic_launcher
-            )
+            appIcon.setImageResource(R.mipmap.ic_launcher)
 
             appName.setText(R.string.app_name)
             appVersion.text = BuildConfig.APP_VERSION_NAME
@@ -134,7 +127,6 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
             addDevItem(this, R.drawable.cont_nullptr, "nullptr", "HMA Developer", "https://github.com/Dr-TSNG")
             addDevItem(this, R.drawable.cont_k, "Ketal", "HMA Collaborator", "https://github.com/keta1")
             addDevItem(this, R.drawable.cont_aviraxp, "aviraxp", "HMA Collaborator", "https://github.com/aviraxp")
-            addDevItem(this, R.drawable.cont_icon_designer, "辉少菌", "HMA Icon Designer", "http://www.coolapk.com/u/1560270")
             addDevItem(this, R.drawable.cont_cpp_master,  "LoveSy", "HMA Idea Provider", "https://github.com/yujincheng08")
         }
 

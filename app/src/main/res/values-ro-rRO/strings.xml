@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">Curăță configurările aplicației dezinstalate</string>
     <string name="settings_clear_uninstalled_app_configs_summary">Această opțiune că permite să creați o cofigurație fără resturi, dar va trebui să reconfigurați aplicațiile mereu cand le reinstalați.</string>
     <string name="settings_no_undone_warning">Această acțiune nu poate fi anulată.</string>
-    <string name="settings_launcher_icon">Pictogramă lansator</string>
     <string name="settings_disable_hooks">Dezactivează funcții</string>
     <string name="settings_disable_hooks_summary">Puteți dezactiva unele funcții atunci când intră în conflict cu alte module</string>
     <string name="settings_enable_internet">Activați conexiunea la internet</string>

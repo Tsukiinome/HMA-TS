@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">清除残留配置</string>
     <string name="settings_clear_uninstalled_app_configs_summary">清除已卸载应用的配置，重新安装应用后需要重新进行配置</string>
     <string name="settings_no_undone_warning">此操作无法撤销</string>
-    <string name="settings_launcher_icon">桌面图标</string>
     <string name="settings_disable_hooks">禁用注入点</string>
     <string name="settings_disable_hooks_summary">您可以禁用部分注入点以避免与其它模块冲突</string>
     <string name="settings_enable_internet">允许网络连接</string>

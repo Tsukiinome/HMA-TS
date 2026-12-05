@@ -1,7 +1,7 @@
 <div align="center">
   <h2>HMA-TS</h2>
 
-  <img src="HideMyAss-OSS.svg" alt="HMA-TS Logo" style="max-width:360px;width:60%;height:auto;">
+  <img src="HMA-TS.svg" alt="HMA-TS Logo" style="max-width:160px;width:40%;height:auto;">
 
   <p>
     <a href="https://github.com/Tsukiinome/HMA-TS" style="text-decoration:none">
@@ -40,7 +40,7 @@ HMA-TS is a fork of [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) by frknkrc44
 - Releases, the in-app update check and the module update channel all come from this repository.
 - Every release description is the matching `## HMA-TS v<version>` section of [CHANGELOG.md](CHANGELOG.md), published automatically with each release.
 
-Feature documentation is shared with the base project: https://github.com/frknkrc44/HMA-OSS/wiki
+Documentation and differences from HMA-OSS: [docs/About-HMA-TS.md](docs/About-HMA-TS.md) ([Español](docs/About-HMA-TS.es.md)). Feature behaviour is otherwise the same as the base project.
 
 ## Requirements
 

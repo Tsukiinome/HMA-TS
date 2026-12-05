@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">Очистить конфиг удаленных прил.</string>
     <string name="settings_clear_uninstalled_app_configs_summary">Эта опция позволяет создавать конфиг без остатков, но вам придется перенастроить приложения при их повторной установке.</string>
     <string name="settings_no_undone_warning">Это действие не может быть отменено.</string>
-    <string name="settings_launcher_icon">Значок запуска</string>
     <string name="settings_disable_hooks">Disable functions</string>
     <string name="settings_disable_hooks_summary">You can disable some of the functions when they conflict with other modules</string>
     <string name="settings_enable_internet">Активировать интернет соединения</string>

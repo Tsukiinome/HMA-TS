@@ -66,9 +66,6 @@
             android:summary="@string/settings_hide_icon_summary"
             app:singleLineTitle="false"
             android:title="@string/settings_hide_icon" />
-        <io.github.tsukiinome.hma_ts.ui.preference.AppIconPreference
-            android:key="launcherIcon"
-            android:title="@string/settings_launcher_icon" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/settings_module">

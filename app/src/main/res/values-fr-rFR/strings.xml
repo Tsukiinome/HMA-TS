@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">Suppression des configurations des applications désinstallées</string>
     <string name="settings_clear_uninstalled_app_configs_summary">Permet de créer des configurations sans persistance post-désinstallation, une reconfiguration des applications sera alors nécessaire en cas de réinstallation de ces applications</string>
     <string name="settings_no_undone_warning">Cette action ne peut pas être annulée.</string>
-    <string name="settings_launcher_icon">Icône du lanceur</string>
     <string name="settings_disable_hooks">Désactivation de fonctionnalités</string>
     <string name="settings_disable_hooks_summary">Permet de désactiver certaines fonctionnalités lorsqu\'elles entrent en conflit avec d\'autres modules</string>
     <string name="settings_enable_internet">Activation de la connexion Internet</string>

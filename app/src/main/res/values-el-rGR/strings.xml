@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">Εκκαθάριση διαμορφώσεων απεγκατεστημένης εφαρμογής</string>
     <string name="settings_clear_uninstalled_app_configs_summary">Αυτή η επιλογή σάς επιτρέπει να δημιουργήσετε μια διαμόρφωση χωρίς υπολείμματα, αλλά θα πρέπει να επαναρυθμίσετε τις εφαρμογές όταν τις εγκαταστήσετε ξανά.</string>
     <string name="settings_no_undone_warning">Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
-    <string name="settings_launcher_icon">Εικονίδιο εκκίνησης</string>
     <string name="settings_disable_hooks">Απενεργοποίηση λειτουργιών</string>
     <string name="settings_disable_hooks_summary">Μπορείτε να απενεργοποιήσετε ορισμένες από τις λειτουργίες όταν έρχονται σε διένεξη με άλλες ενότητες</string>
     <string name="settings_enable_internet">Ενεργοποίηση σύνδεσης στο Διαδίκτυο</string>

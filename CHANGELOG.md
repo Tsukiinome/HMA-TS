@@ -1,5 +1,11 @@
 # Changelog
 
+## HMA-TS v1.0.2
+
+- Changed: the "?" button and the in-app help links now open the HMA-TS documentation (English and Spanish) instead of the HMA-OSS wiki.
+- Added: new original HMA-TS app icon (adaptive, with themed monochrome layer).
+- Removed: the alternative launcher icons and their selector in Settings.
+
 ## HMA-TS v1.0.1
 
 - Fixed: after a reboot the module description stayed on "Loading" until the Action button was pressed. The boot script now waits for the system service to finish loading before refreshing the status.

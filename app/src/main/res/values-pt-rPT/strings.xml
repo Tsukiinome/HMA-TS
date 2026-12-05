@@ -177,7 +177,6 @@
     <string name="settings_clear_uninstalled_app_configs">Limpar configurações de apps desinstalados</string>
     <string name="settings_clear_uninstalled_app_configs_summary">Esta opção permite criar uma configuração sem remanescentes, mas terá de reconfigurar os apps quando os instalar novamente.</string>
     <string name="settings_no_undone_warning">Esta ação não pode ser desfeita.</string>
-    <string name="settings_launcher_icon">Ícone do launcher</string>
     <string name="settings_disable_hooks">Desativar funções</string>
     <string name="settings_disable_hooks_summary">Pode desativar algumas das funções quando estas entram em conflito com outros módulos</string>
     <string name="settings_enable_internet">Ativar ligação à Internet</string>

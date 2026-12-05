@@ -3,7 +3,13 @@ package icu.nullptr.hidemyapplist.util
 import androidx.core.net.toUri
 import icu.nullptr.hidemyapplist.MyApp.Companion.hmaApp
 
+/**
+ * Links to the HMA-TS documentation pages that live in the `docs` folder of the repository.
+ * The anchors are defined explicitly in the pages, so they are the same in every language.
+ */
 object WikiUtils {
+    private const val DOCS_URL = "https://github.com/Tsukiinome/HMA-TS/blob/master/docs"
+
     private const val WIKI_MAIN_PAGE = 0
     private const val WIKI_FILTER_CATEGORIES = 1
     private const val WIKI_BULK_CONFIG_WIZARD = 2
@@ -12,18 +18,16 @@ object WikiUtils {
     val filterCategoriesURL get() = getLink(WIKI_FILTER_CATEGORIES).toUri()
     val bulkConfigWizardURL get() = getLink(WIKI_BULK_CONFIG_WIZARD).toUri()
 
+    private fun pageLinks(fileName: String) = mapOf(
+        WIKI_MAIN_PAGE to "$DOCS_URL/$fileName",
+        WIKI_FILTER_CATEGORIES to "$DOCS_URL/$fileName#filter-logs-categories",
+        WIKI_BULK_CONFIG_WIZARD to "$DOCS_URL/$fileName#bulk-config-wizard",
+    )
+
+    // Languages without their own page fall back to English
     private val wikiUrls = mapOf(
-        "en" to mapOf(
-            WIKI_MAIN_PAGE to "https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS",
-            WIKI_FILTER_CATEGORIES to "https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#filter-logs-categories",
-            WIKI_BULK_CONFIG_WIZARD to "https://github.com/frknkrc44/HMA-OSS/wiki/About-HMA%E2%80%90OSS#bulk-config-wizard",
-        ),
-        "fr" to mapOf(
-            WIKI_MAIN_PAGE to "https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS",
-            WIKI_FILTER_CATEGORIES to "https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#filtrer-les-cat%C3%A9gories-de-journaux",
-            WIKI_BULK_CONFIG_WIZARD to "https://github.com/frknkrc44/HMA-OSS/wiki/%C3%80-propos-de-HMA%E2%80%90OSS#assistant-de-configuration-group%C3%A9e",
-        ),
-        // TODO: Add more languages
+        "en" to pageLinks("About-HMA-TS.md"),
+        "es" to pageLinks("About-HMA-TS.es.md"),
     )
 
     @Suppress("DEPRECATION")
