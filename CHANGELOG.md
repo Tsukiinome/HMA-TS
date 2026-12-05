@@ -1,5 +1,9 @@
 # Changelog
 
+## HMA-TS v1.0.9
+
+- Fixed: the "additional settings applied" counter in the per-app configuration screen was still in English in the Spanish translation.
+
 ## HMA-TS v1.0.8
 
 - Removed: the translated READMEs inherited from HMA-OSS (fr, id, ja, pt, tr, zh_CN), which described the original project. English and Spanish remain.
