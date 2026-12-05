@@ -1,5 +1,10 @@
 # Changelog
 
+## HMA-TS v1.0.7
+
+- Changed: the default app icon is now a padlock over a grid of dissolving apps. The hooded girl icons (violet and teal) are now selectable alternatives in Settings.
+- Added: Spanish README (`README_es.md`) and the Spanish strings that were still missing (logging settings).
+
 ## HMA-TS v1.0.6
 
 - Synced with HMA-OSS `future`: enable APP_ZYGOTE_GID on Android 12 and lower, remove synthetic `_id` generation and other anomalies, and add hashes to the ENABLED_INPUT_METHODS spoof.

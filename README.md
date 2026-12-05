@@ -24,6 +24,8 @@
 
 ---
 
+**English** · [Español](README_es.md)
+
 ## About this module
 
 Although it's bad practice to detect the installation of specific apps, not every app using root provides random package name support. In this case, if apps related to root (such as Fake Location and Storage Isolation) are detected, it is tantamount to detecting that the device is rooted.
