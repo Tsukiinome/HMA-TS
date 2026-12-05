@@ -64,7 +64,7 @@ fun getUncommittedSuffix(): String {
 // Manual release version. Bump it when starting a new release and add a matching
 // "## HMA-TS v<verName>" section to CHANGELOG.md: the release workflow uses that
 // section as the release description.
-val verName = "1.0.5"
+val verName = "1.0.6"
 
 val gitVersionName: String get() {
     val suffix = getUncommittedSuffix()

@@ -1,5 +1,9 @@
 # Changelog
 
+## HMA-TS v1.0.6
+
+- Synced with HMA-OSS `future`: enable APP_ZYGOTE_GID on Android 12 and lower, remove synthetic `_id` generation and other anomalies, and add hashes to the ENABLED_INPUT_METHODS spoof.
+
 ## HMA-TS v1.0.5
 
 - Changed: new original app icon (a hooded girl peeking over her collar), in violet and cyan.
