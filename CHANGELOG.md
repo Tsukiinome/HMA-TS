@@ -1,5 +1,10 @@
 # Changelog
 
+## HMA-TS v1.0.4
+
+- Fixed: the "About this fork" text in translated languages still told the HMA-OSS story; it now describes HMA-TS (Spanish updated, other languages fall back to English).
+- Note: the About screen icon is the new HMA-TS icon (visible since 1.0.2).
+
 ## HMA-TS v1.0.3
 
 - Changed: the About screen now lists Tsukiinome as developer and Claude as collaborator. The HMA-OSS and HMA credits are kept under the expandable arrow as the base project.

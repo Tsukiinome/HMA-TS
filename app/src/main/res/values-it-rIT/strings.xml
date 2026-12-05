@@ -206,8 +206,6 @@
     <!-- About -->
     <string name="about_description">        Sebbene non sia corretto rilevare l\'installazione di app specifiche, non tutte le app che utilizzano il root forniscono supporto per nome pacchetto casuale. In questo caso, le app rilevate che utilizzano root (come Fake Location e Storage Isolation) sono uguali al rilevamento del root stesso.\n\nAllo stesso tempo, alcune app intelligenti utilizzano varie scappatoie per acquisire il tuo elenco di app, in modo che possano impersonare un profilo per te.\n\nQuesto modulo fornisce alcuni metodi per verificare se hai già nascosto al meglio la tua lista di applicazioni. Inoltre, può funzionare come modulo Xposed per nascondere alcune app o rifiutare le richieste dell\'elenco di app per proteggere la tua privacy.
     </string>
-    <string name="about_fork_description">        Il progetto HMA originale è diventato closed-source e il suo codice più recente non conteneva alcune delle ultime modifiche, quindi ho creato questo fork per continuarlo nuovamente come open-source.
-    </string>
     <string name="about_how_to_use_title">Come usare questo modulo</string>
     <string name="about_how_to_use_description_1">        Puoi creare template in \"Gestione template\".\nPoi applica i template alle app in \"Gestione app\". (Puoi anche selezionare app extra come target.)\nDovresti controllare e SOLO controllare \"System Framework\" in Xposed module scope / whitelist.
     </string>

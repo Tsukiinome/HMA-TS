@@ -207,9 +207,6 @@
     <string name="about_description">
         Embora seja incorreto detetar a instalação de apps específicos, nem todos os apps que usam root oferecem suporte para nomes de pacotes aleatórios. Neste caso, detetar apps que usam root (como a Fake Location e a Storage Isolation) equivale a detetar o próprio root.\n\nAo mesmo tempo, alguns apps mais inteligentes aproveitam várias falhas para obter a sua lista de apps, de modo a traçar um perfil seu.\n\nEste módulo fornece alguns métodos para testar se já ocultou bem a sua lista de apps. Além disso, pode funcionar como um módulo Zygisk para ocultar alguns apps ou rejeitar pedidos de acesso à lista de apps e proteger a sua privacidade.
     </string>
-    <string name="about_fork_description">
-        O projeto original HMA passou a ser de código fechado e a sua versão mais recente não incluía algumas das últimas alterações, portanto, criei este fork para o continuar como um projeto de código aberto.
-    </string>
     <string name="about_how_to_use_title">Como usar este módulo</string>
     <string name="about_how_to_use_description_1">
         Pode criar modelos em \"Gerir modelos\".\nDepois, aplique os modelos a apps em \"Gerir apps\". (Também pode selecionar apps extra para os alvos.)
