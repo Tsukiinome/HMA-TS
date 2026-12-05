@@ -1,5 +1,10 @@
 # Changelog
 
+## HMA-TS v1.0.5
+
+- Changed: new original app icon (a hooded girl peeking over her collar), in violet and cyan.
+- Added: a second icon in teal and gold, selectable in Settings.
+
 ## HMA-TS v1.0.4
 
 - Fixed: the "About this fork" text in translated languages still told the HMA-OSS story; it now describes HMA-TS (Spanish updated, other languages fall back to English).

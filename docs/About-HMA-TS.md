@@ -18,7 +18,7 @@ It is a fork of [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) by frknkrc44, wh
 | Module id | `hma_oss_zygisk` | `hma_ts_zygisk` |
 | Updates | Checked against the HMA-OSS releases | Checked against the HMA-TS releases |
 | Release notes | The message of the last commit | The matching section of [CHANGELOG.md](../CHANGELOG.md), written for each version |
-| Launcher icon | Several alternative icons | One original HMA-TS icon |
+| Launcher icon | Several alternative icons | Two original HMA-TS icons, selectable in Settings |
 | Module status after a reboot | Can stay on "Loading" until the Action button is pressed | Refreshes by itself once the service finishes loading |
 
 ### Changes that come from the HMA-OSS `future` branch
@@ -36,7 +36,7 @@ It is a fork of [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) by frknkrc44, wh
 
 - Own package name, module id, update channel and signing key
 - Boot status fix: the module description no longer stays on "Loading" after a reboot
-- Own app icon, and the alternative icons and their selector were removed
+- Own original app icons (two colour options, selectable in Settings) instead of the HMA-OSS ones
 - This documentation page, linked from the **?** button in the app
 
 The full list per version is in [CHANGELOG.md](../CHANGELOG.md).

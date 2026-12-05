@@ -18,7 +18,7 @@ Es un fork de [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) de frknkrc44, que 
 | Id del módulo | `hma_oss_zygisk` | `hma_ts_zygisk` |
 | Actualizaciones | Se consultan en las releases de HMA-OSS | Se consultan en las releases de HMA-TS |
 | Notas de cada release | El mensaje del último commit | La sección correspondiente de [CHANGELOG.md](../CHANGELOG.md), escrita para cada versión |
-| Ícono del launcher | Varios íconos alternativos | Un solo ícono propio de HMA-TS |
+| Ícono del launcher | Varios íconos alternativos | Dos íconos propios de HMA-TS, a elección en Ajustes |
 | Estado del módulo tras reiniciar | Puede quedar en "Cargando" hasta apretar el botón Acción | Se actualiza solo cuando el servicio termina de cargar |
 
 ### Cambios que vienen de la rama `future` de HMA-OSS
@@ -36,7 +36,7 @@ Es un fork de [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) de frknkrc44, que 
 
 - Nombre de paquete, id de módulo, canal de actualizaciones y clave de firma propios
 - Corrección del estado al arrancar: la descripción del módulo ya no queda en "Cargando" después de reiniciar
-- Ícono propio, y se quitaron los íconos alternativos y su selector
+- Íconos propios y originales (dos opciones de color, a elección en Ajustes) en lugar de los de HMA-OSS
 - Esta página de documentación, enlazada desde el botón **?** de la app
 
 La lista completa por versión está en [CHANGELOG.md](../CHANGELOG.md).

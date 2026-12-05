@@ -49,6 +49,7 @@ import io.github.tsukiinome.hma_ts.R
 import io.github.tsukiinome.hma_ts.databinding.FragmentSettingsBinding
 import io.github.tsukiinome.hma_ts.ui.activity.MainActivity
 import io.github.tsukiinome.hma_ts.ui.fragment.AppSettingsV2FragmentArgs
+import io.github.tsukiinome.hma_ts.ui.preference.AppIconPreference
 import java.util.Locale
 
 class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
@@ -394,6 +395,14 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmen
 
                     true
                 }
+            }
+
+            lifecycleScope.launch {
+                PrefManager.isLauncherIconInvisible
+                    .flowWithLifecycle(lifecycle)
+                    .collect { value ->
+                        findPreference<AppIconPreference>("launcherIcon")?.isEnabled = !value
+                    }
             }
 
             findPreference<Preference>("clearUninstalledPackageConfigs")?.apply {

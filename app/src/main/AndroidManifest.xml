@@ -48,6 +48,18 @@
 
 
 
+        <activity-alias
+            android:name=".MainActivityLauncherAlt"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@mipmap/ic_launcher_alt"
+            android:targetActivity="io.github.tsukiinome.hma_ts.ui.activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <provider
             android:name="icu.nullptr.hidemyapplist.service.ServiceProvider"
             android:authorities="${applicationId}.ServiceProvider"
