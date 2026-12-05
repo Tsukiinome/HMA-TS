@@ -1,5 +1,10 @@
 # Changelog
 
+## HMA-TS v1.0.3
+
+- Changed: the About screen now lists Tsukiinome as developer and Claude as collaborator. The HMA-OSS and HMA credits are kept under the expandable arrow as the base project.
+- Removed: the alternative icon designer credit, since the alternative icons are gone.
+
 ## HMA-TS v1.0.2
 
 - Changed: the "?" button and the in-app help links now open the HMA-TS documentation (English and Spanish) instead of the HMA-OSS wiki.

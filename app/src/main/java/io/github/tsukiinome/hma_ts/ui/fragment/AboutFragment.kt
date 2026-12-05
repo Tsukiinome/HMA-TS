@@ -114,16 +114,17 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
             }
         }
 
-        // HMA-OSS devs
+        // HMA-TS devs (always visible)
         with(binding.listHmaOss) {
-            addDevItem(this, R.drawable.cont_fk, "frknkrc44", "HMA-OSS Developer", "https://github.com/frknkrc44", "https://github.com/sponsors/frknkrc44")
-            addDevItem(this, R.drawable.cont_oukaromf, "OukaroMF", "HMA-OSS Alt Icon Designer", "https://github.com/OukaroMF")
-            addDevItem(this, R.drawable.cont_chunqiu, "longze", "HMA-OSS Contributor")
-            addDevItem(this, R.drawable.cont_zaptyp, "Silvarkyy", "HMA-OSS Contributor", "https://github.com/Zaptyp")
+            addDevItem(this, null, "Tsukiinome", "HMA-TS Developer", "https://github.com/Tsukiinome")
+            addDevItem(this, null, "Claude", "HMA-TS Collaborator", "https://claude.ai")
         }
 
-        // Original HMA devs
+        // Base projects (HMA-OSS and original HMA), kept for attribution; shown when expanded
         with(binding.listHma) {
+            addDevItem(this, R.drawable.cont_fk, "frknkrc44", "HMA-OSS Developer (base project)", "https://github.com/frknkrc44", "https://github.com/sponsors/frknkrc44")
+            addDevItem(this, R.drawable.cont_chunqiu, "longze", "HMA-OSS Contributor")
+            addDevItem(this, R.drawable.cont_zaptyp, "Silvarkyy", "HMA-OSS Contributor", "https://github.com/Zaptyp")
             addDevItem(this, R.drawable.cont_nullptr, "nullptr", "HMA Developer", "https://github.com/Dr-TSNG")
             addDevItem(this, R.drawable.cont_k, "Ketal", "HMA Collaborator", "https://github.com/keta1")
             addDevItem(this, R.drawable.cont_aviraxp, "aviraxp", "HMA Collaborator", "https://github.com/aviraxp")
@@ -153,15 +154,19 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
         }
     }
 
-    fun addDevItem(layout: LinearLayout, @DrawableRes avatarResId: Int, name: String, desc: String, url: String? = null, donateUrl: String? = null) {
+    fun addDevItem(layout: LinearLayout, @DrawableRes avatarResId: Int?, name: String, desc: String, url: String? = null, donateUrl: String? = null) {
         val newLayout = FragmentAboutListItemBinding.inflate(layoutInflater)
 
-        newLayout.aboutPersonIcon.setImageDrawable(RoundedBitmapDrawableFactory.create(
-            resources,
-            BitmapFactory.decodeResource(resources, avatarResId)
-        ).apply {
-            isCircular = true
-        })
+        if (avatarResId != null) {
+            newLayout.aboutPersonIcon.setImageDrawable(RoundedBitmapDrawableFactory.create(
+                resources,
+                BitmapFactory.decodeResource(resources, avatarResId)
+            ).apply {
+                isCircular = true
+            })
+        } else {
+            newLayout.aboutPersonIcon.setImageResource(R.mipmap.ic_launcher)
+        }
 
         url?.let {
             with(newLayout.aboutInfo) {
