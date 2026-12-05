@@ -1,5 +1,9 @@
 # Changelog
 
+## HMA-TS v1.0.1
+
+- Fixed: after a reboot the module description stayed on "Loading" until the Action button was pressed. The boot script now waits for the system service to finish loading before refreshing the status.
+
 ## HMA-TS v1.0.0
 
 First release of HMA-TS, a fork of HMA-OSS (itself a continuation of Hide My Applist) built from the HMA-OSS `future` branch.

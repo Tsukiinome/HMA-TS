@@ -29,10 +29,17 @@ else
     (
         sleep 5
 
+        # INFO: The service writes status.json as soon as it starts (workMode 3, loading) and
+        #         rewrites it once the hooks are installed. Wait until it leaves the loading
+        #         state, otherwise the description would stay on "Loading" until the Action
+        #         button is pressed.
         try=1
-        while [ "$try" -le 10 ]; do
+        while [ "$try" -le 120 ]; do
             STATUS_FILE=$(printf '%s' /data/misc/hide_my_applist_*/status.json)
-            [ -n "$STATUS_FILE" ] && [ -s "$STATUS_FILE" ] && break
+            if [ -n "$STATUS_FILE" ] && [ -s "$STATUS_FILE" ]; then
+                MODE=$(grep -o '"workMode":[0-9]*' "$STATUS_FILE" | cut -f2 -d: || true)
+                [ -n "$MODE" ] && [ "$MODE" != "0" ] && [ "$MODE" != "3" ] && break
+            fi
             sleep 1
             try=$((try + 1))
         done
