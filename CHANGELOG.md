@@ -1,5 +1,9 @@
 # Changelog
 
+## HMA-TS v1.0.8
+
+- Removed: the translated READMEs inherited from HMA-OSS (fr, id, ja, pt, tr, zh_CN), which described the original project. English and Spanish remain.
+
 ## HMA-TS v1.0.7
 
 - Changed: the default app icon is now a padlock over a grid of dissolving apps. The hooded girl icons (violet and teal) are now selectable alternatives in Settings.
