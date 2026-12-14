@@ -2,7 +2,6 @@ package io.github.tsukiinome.hma_ts.zygote.hook
 
 import android.content.SyncAdapterType
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.callMethod
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.SYNC_MANAGER_CLASS
 
@@ -15,7 +14,7 @@ class SyncManagerHook : IFrameworkHook {
                 SYNC_MANAGER_CLASS,
                 "getSyncAdapterTypes",
             ) { methodName, _, hookData ->
-                val caller = getPackagesForUidLocal(pms).firstOrNull {
+                val caller = getPackagesForUidLocal().firstOrNull {
                     service.isHookEnabled(it)
                 } ?: return@hookAfter
 

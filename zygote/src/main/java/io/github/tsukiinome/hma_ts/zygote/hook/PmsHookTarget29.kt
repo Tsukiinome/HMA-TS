@@ -1,7 +1,6 @@
 package io.github.tsukiinome.hma_ts.zygote.hook
 
 import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackageNameFromPackageSettings
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 
 class PmsHookTarget29 : PmsHookTarget29N30() {

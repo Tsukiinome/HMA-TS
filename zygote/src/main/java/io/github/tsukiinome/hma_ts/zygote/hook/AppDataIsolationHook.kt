@@ -11,7 +11,6 @@ import io.github.tsukiinome.hma_ts.zygote.service.SystemServerHook.classLoader
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logE
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logI
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.firstArgWithSimpleName
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getBooleanField
@@ -197,7 +196,7 @@ class AppDataIsolationHook : IFrameworkHook {
                             getIntField(app, "uid", processRecordIntClass)
                         }
 
-                        val apps = getPackagesForUidLocal(pms, uid)
+                        val apps = getPackagesForUidLocal(uid)
 
                         if (config.detailLog) {
                             val processName = runCatching {

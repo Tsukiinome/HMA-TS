@@ -6,7 +6,6 @@ import android.os.Binder
 import icu.nullptr.hidemyapplist.common.Constants
 import icu.nullptr.hidemyapplist.common.Constants.VENDING_PACKAGE_NAME
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.PACKAGE_INSTALLER_SERVICE_CLASS
 import java.lang.reflect.Constructor
@@ -23,7 +22,7 @@ open class InstallerHookTarget29 : InstallerHookTargetBase() {
         super.load()
 
         hooker.apply {
-            hookBefore(
+            hookAfter(
                 pms.javaClass.name,
                 "getInstallerPackageName",
             ) { methodName, frame, hookData ->
@@ -43,7 +42,7 @@ open class InstallerHookTarget29 : InstallerHookTargetBase() {
                 PACKAGE_INSTALLER_SERVICE_CLASS,
                 "getAllSessions",
             ) { methodName, _, hookData ->
-                val caller = getPackagesForUidLocal(pms).firstOrNull {
+                val caller = getPackagesForUidLocal().firstOrNull {
                     service.isHookEnabled(it)
                 } ?: return@hookAfter
 

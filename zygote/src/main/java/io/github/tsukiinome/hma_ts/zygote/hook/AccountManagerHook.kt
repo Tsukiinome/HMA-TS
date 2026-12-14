@@ -2,7 +2,6 @@ package io.github.tsukiinome.hma_ts.zygote.hook
 
 import android.accounts.AuthenticatorDescription
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.ACCOUNT_MANAGER_SERVICE_CLASS
 
 class AccountManagerHook : IFrameworkHook {
@@ -16,7 +15,7 @@ class AccountManagerHook : IFrameworkHook {
             ) { methodName, _, hookData ->
                 @Suppress("UNCHECKED_CAST")
                 val result = hookData.result as? Array<AuthenticatorDescription> ?: return@hookAfter
-                val caller = getPackagesForUidLocal(pms).firstOrNull {
+                val caller = getPackagesForUidLocal().firstOrNull {
                     service.isHookEnabled(it)
                 } ?: return@hookAfter
 

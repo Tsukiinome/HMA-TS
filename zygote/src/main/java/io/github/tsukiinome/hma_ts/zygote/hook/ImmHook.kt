@@ -21,7 +21,6 @@ import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logV
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logW
 import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.binderLocalScope
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.callStaticMethod
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.dumpArgs
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
@@ -89,11 +88,11 @@ class ImmHook : IFrameworkHook {
         // so nothing left except messing up this code
         hooker.apply {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                hookBefore(
+                hookAfter(
                     arrayOf(IMM_SERVICE_CLASS, IMM_IMPL_CLASS),
                     arrayOf("getCurrentInputMethodInfoAsUser"),
                 ) { methodName, frame, hookData ->
-                    val callingApps = getPackagesForUidLocal(pms)
+                    val callingApps = getPackagesForUidLocal()
 
                     val caller = callingApps.firstOrNull { callerIsSpoofed(it) }
                     if (caller != null) {
@@ -150,11 +149,11 @@ class ImmHook : IFrameworkHook {
                 }
             }
 
-            hookBefore(
+            hookAfter(
                 arrayOf(IMM_SERVICE_CLASS),
                 arrayOf("getEnabledInputMethodList", "getEnabledInputMethodListInternal"),
             ) { methodName, frame, hookData ->
-                val callingApps = getPackagesForUidLocal(pms)
+                val callingApps = getPackagesForUidLocal()
 
                 val caller = callingApps.firstOrNull { callerIsSpoofed(it) }
                 if (caller != null) {
@@ -203,7 +202,7 @@ class ImmHook : IFrameworkHook {
                     "getEnabledInputMethodSubtypeList"
                 )
             ) { methodName, frame, hookData ->
-                val caller = getPackagesForUidLocal(pms).firstOrNull {
+                val caller = getPackagesForUidLocal().firstOrNull {
                     callerIsSpoofed(it)
                 } ?: return@hookAfter
 
@@ -265,7 +264,7 @@ class ImmHook : IFrameworkHook {
     }
 
     private fun subtypeHook(methodName: String, hookData: HookData) {
-        val callingApps = getPackagesForUidLocal(pms)
+        val callingApps = getPackagesForUidLocal()
 
         val caller = callingApps.firstOrNull { callerIsSpoofed(it) }
         if (caller != null) {
@@ -289,7 +288,7 @@ class ImmHook : IFrameworkHook {
     ): List<InputMethodInfo> {
         logV(TAG) { "@getInputMethodList*calculator: $callingUid - Current: ${inList.map { it.component }}" }
 
-        val caller = getPackagesForUidLocal(pms, callingUid)
+        val caller = getPackagesForUidLocal(callingUid)
             .firstOrNull { callerIsSpoofed(it) } ?: return inList
 
         logD(TAG) { "@getInputMethodList: spoofed input method for $caller" }

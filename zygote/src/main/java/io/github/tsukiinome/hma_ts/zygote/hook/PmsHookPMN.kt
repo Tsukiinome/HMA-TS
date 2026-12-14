@@ -1,7 +1,6 @@
 package io.github.tsukiinome.hma_ts.zygote.hook
 
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 
 class PmsHookPMN : IFrameworkHook {
@@ -15,7 +14,7 @@ class PmsHookPMN : IFrameworkHook {
                 pmn!!.javaClass.name,
                 "getNamesForUids",
             ) { methodName, frame, hookData ->
-                val callers = getPackagesForUidLocal(pms)
+                val callers = getPackagesForUidLocal()
                 if (callers.isEmpty()) return@hookAfter
 
                 val uids = frame.getArgument(1) as? IntArray ?: return@hookAfter

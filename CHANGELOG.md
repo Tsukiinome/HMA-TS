@@ -1,5 +1,13 @@
 # Changelog
 
+## HMA-TS v1.1.0
+
+- Synced with HMA-OSS `future` (December 2026): new version preparation with Android 17 and 18 support, an expanded `HMAService`, and updated translations.
+- Added: spoof for `TOUCH_EXPLORATION_ENABLED` in the Accessibility settings preset.
+- Improved: fixes for more ContentProvider detections, and several hooks moved from before to after the original call.
+- Updated: build tools and libraries (AGP, Kotlin, Coil, kotlinx-serialization, ZygoteLoader).
+- Kept: Spanish strings for the logging settings and the log buffer size, which the translation sync had reverted to English.
+
 ## HMA-TS v1.0.9
 
 - Fixed: the "additional settings applied" counter in the per-app configuration screen was still in English in the Spanish translation.

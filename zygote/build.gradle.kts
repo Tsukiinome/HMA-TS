@@ -145,7 +145,7 @@ zygisk {
     id = "hma_ts_zygisk"
     name = "HMA-TS Zygisk"
     author = "Tsukiinome (based on frknkrc44 HMA-OSS)"
-    description = "A Zygisk backend for HMA-TS"
+    description = "A Zygisk module to hide your app list, settings, package installers and some more."
     entrypoint = "io.github.tsukiinome.hma_ts.zygote.ZygoteEntry"
     archiveName = "${rootProject.name}-ZYGISK-${android.defaultConfig.versionName}"
     updateJson = "https://raw.githubusercontent.com/Tsukiinome/HMA-TS/master/update.json"

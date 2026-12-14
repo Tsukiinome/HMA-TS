@@ -1,7 +1,6 @@
 package io.github.tsukiinome.hma_ts.ui.fragment
 
 import android.annotation.SuppressLint
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View

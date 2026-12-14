@@ -9,7 +9,6 @@ import io.github.tsukiinome.hma_ts.zygote.util.CollectionUtils.firstOrNullWithTy
 import io.github.tsukiinome.hma_ts.zygote.util.CollectionUtils.firstWithType
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logV
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.dumpArgs
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getObjectField
@@ -51,7 +50,7 @@ class ActivityHook : IFrameworkHook {
                 val callingUid = frame.dumpArgs().firstWithType<Int>()
                 if (callingUid == Constants.UID_SYSTEM) return@hookAfter
 
-                val callingApps = getPackagesForUidLocal(pms, callingUid)
+                val callingApps = getPackagesForUidLocal(callingUid)
                 val caller = callingApps.firstOrNull { service.isHookEnabled(it) }
                 if (caller != null) {
                     logV(TAG) { "@$methodName: $caller requested a resolve info" }

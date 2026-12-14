@@ -1,8 +1,11 @@
 package io.github.tsukiinome.hma_ts.zygote.hook
 
+import android.os.Binder
+import icu.nullptr.hidemyapplist.common.Constants
 import icu.nullptr.hidemyapplist.common.settings_presets.ReplacementItem
 import io.github.tsukiinome.hma_ts.zygote.service.UserService
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logI
+import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.binderLocalScope
 
 interface IFrameworkHook {
     @Suppress("PropertyName")
@@ -25,6 +28,14 @@ interface IFrameworkHook {
         logI(TAG) { "Load hook" }
 
         load()
+    }
+
+    fun getPackagesForUidLocal(callingUid: Int = Binder.getCallingUid()): Array<String> {
+        if (callingUid == Constants.UID_SYSTEM) return arrayOf()
+
+        return service.dataHolder.getOrPutUidPackageCache(callingUid) {
+            binderLocalScope { service.pms.getPackagesForUid(callingUid) }
+        }
     }
 
     fun handleSettings(caller: String, replacementItem: ReplacementItem): ReplacementItem? = null

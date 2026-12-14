@@ -10,7 +10,6 @@ import io.github.tsukiinome.hma_ts.zygote.service.SystemServerHook.classLoader
 import io.github.tsukiinome.hma_ts.zygote.util.CollectionUtils.firstOrNullWithType
 import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.binderLocalScope
 import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackageNameFromPackageSettings
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackagesForUidLocal
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.dumpArgs
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.APPS_FILTER_IMPL_CLASS
@@ -106,7 +105,7 @@ open class PmsHookTarget33 : PmsHookTargetBase() {
                     hookData,
                     { frame.getArgument(2) as? Int },
                     { getPackageNameFromPackageSettings(frame.getArgument(4)) },
-                    { _, it ->
+                    {
                         getPackagesForUidCE(frame.getArgument(1) /* CE */, it)
                     },
                     true,

@@ -6,7 +6,6 @@ import android.os.Build
 import icu.nullptr.hidemyapplist.common.Utils.getPackageName
 import icu.nullptr.hidemyapplist.common.settings_presets.AccessibilityPreset
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.returnType
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.ACCESSIBILITY_SERVICE_CLASS
 
@@ -20,7 +19,7 @@ class AccessibilityHook : IFrameworkHook {
                     ACCESSIBILITY_SERVICE_CLASS,
                     "getInstalledAccessibilityServiceList",
                 ) { methodName, _, hookData ->
-                    val callingApps = ServiceUtils.getPackagesForUidLocal(pms)
+                    val callingApps = getPackagesForUidLocal()
                     if (callingApps.isEmpty()) return@hookAfter
 
                     @Suppress("UNCHECKED_CAST")
@@ -40,12 +39,12 @@ class AccessibilityHook : IFrameworkHook {
                 }
             }
 
-            hookBefore(
+            hookAfter(
                 ACCESSIBILITY_SERVICE_CLASS,
                 "getEnabledAccessibilityServiceList",
             ) { methodName, frame, hookData ->
-                val callingApps = ServiceUtils.getPackagesForUidLocal(pms)
-                if (callingApps.isEmpty()) return@hookBefore
+                val callingApps = getPackagesForUidLocal()
+                if (callingApps.isEmpty()) return@hookAfter
 
                 val caller = callingApps.firstOrNull { callerIsSpoofed(it) }
                 if (caller != null) {
@@ -64,7 +63,7 @@ class AccessibilityHook : IFrameworkHook {
                 ACCESSIBILITY_SERVICE_CLASS,
                 "addClient",
             ) { _, _, hookData ->
-                val callingApps = ServiceUtils.getPackagesForUidLocal(pms)
+                val callingApps = getPackagesForUidLocal()
                 if (callingApps.isEmpty()) return@hookBefore
 
                 val caller = callingApps.firstOrNull { callerIsSpoofed(it) }
