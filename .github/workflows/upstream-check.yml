@@ -1,0 +1,71 @@
+name: Check HMA-OSS updates
+
+# Once a week (and on demand) compare the HMA-OSS `future` branch with the last commit that
+# was merged into HMA-TS, and keep a single issue open with the new upstream commits.
+# After syncing, update .github/UPSTREAM_SYNC with the upstream commit that was merged.
+
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: frknkrc44/HMA-OSS
+          BRANCH: future
+          TITLE: "Novedades en HMA-OSS para sincronizar"
+        run: |
+          set -euo pipefail
+          synced=$(tr -d '[:space:]' < .github/UPSTREAM_SYNC)
+          head=$(gh api "repos/$UPSTREAM/commits/$BRANCH" --jq .sha)
+          echo "synced=$synced head=$head"
+
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_issues)" != "true" ]; then
+            echo "::warning::Hay commits nuevos en HMA-OSS (${head:0:7}), pero los Issues están desactivados en este repositorio. Activalos en Settings > General > Features."
+            echo "HMA-OSS tiene commits nuevos (\`${head:0:7}\`) pero los Issues están desactivados; activalos en Settings > General > Features para recibir el aviso." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          existing=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+
+          if [ "$synced" = "$head" ]; then
+            echo "HMA-TS is up to date with $UPSTREAM"
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --comment "Ya está sincronizado con HMA-OSS (\`${head:0:7}\`)."
+            fi
+            exit 0
+          fi
+
+          # New commits since the last synced one (ahead_by is 0 or the compare fails if history was rewritten)
+          if gh api "repos/$UPSTREAM/compare/$synced...$head" > compare.json 2>/dev/null; then
+            count=$(jq .ahead_by compare.json)
+            list=$(jq -r '.commits | reverse | .[] | "- [`\(.sha[0:7])`](\(.html_url)) \(.commit.message | split("\n")[0])"' compare.json | head -40)
+          else
+            count="?"
+            list="No se pudo comparar con el commit sincronizado (\`${synced:0:7}\`); revisá la rama manualmente."
+          fi
+
+          {
+            echo "HMA-OSS tiene **$count** commit(s) nuevo(s) en \`$BRANCH\` desde la última sincronización (\`${synced:0:7}\`)."
+            echo
+            echo "$list"
+            echo
+            echo "Cuando los traigas a HMA-TS, actualizá \`.github/UPSTREAM_SYNC\` con \`$head\`."
+          } > body.md
+
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi

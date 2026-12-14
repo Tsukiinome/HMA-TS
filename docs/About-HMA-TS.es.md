@@ -129,6 +129,8 @@ Los contadores solo cuentan los pedidos interceptados. Los logs se agrupan en ci
 
 El asistente de configuración múltiple aplica una misma configuración a varias apps a la vez: elegís las apps, editás la configuración y tocás **Aplicar**.
 
+En el menú (tres puntos) del asistente, **Usar el perfil para apps bancarias** carga el modo lista negra con todos los presets de apps y de ajustes activados, que es la configuración que suelen necesitar las apps bancarias y billeteras. Podés editarla antes de aplicar.
+
 ## Limitaciones
 
 - HMA-TS no funciona con LSPatch, porque depende de hooks del framework del sistema.

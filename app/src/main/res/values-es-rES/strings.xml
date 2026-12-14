@@ -208,6 +208,8 @@
     <string name="settings_update">Actualización</string>
     <string name="settings_disable_update">Desactivar notificaciones de actualización</string>
     <!-- Bulk config wizard -->
+    <string name="bulk_banking_profile">Usar el perfil para apps bancarias</string>
+    <string name="bulk_banking_profile_applied">Perfil para apps bancarias cargado: modo lista negra con todos los presets de apps y de ajustes</string>
     <string name="title_bulk_config_wizard">Configuración múltiple</string>
     <!-- About -->
     <string name="about_description">        Aunque es incorrecto detectar la instalación de una aplicación específica, no todas las aplicaciones que usan root brindan soporte para nombre de paquete aleatorio. En este caso, aplicaciones detectadas que usan root (como los modulos \'Fake Location\' y \'Storage Isolation\') es equivalente a detectar el root en si mismo.\n\nAl mismo tiempo, algunas aplicaciones inteligentes utilizan varias lagunas para adquirir su lista de aplicaciones, de modo que pueden hacerse una idea de \"quien es usted\".\n\nEste módulo proporciona algunos métodos para probar si ya ha ocultado correctamente su lista de aplicaciones. Además, puede funcionar como un módulo Xposed para ocultar algunas aplicaciones o rechazar solicitudes de listas de aplicaciones para proteger su privacidad.

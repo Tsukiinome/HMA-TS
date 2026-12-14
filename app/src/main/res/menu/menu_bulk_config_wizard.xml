@@ -2,6 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/menu_banking_profile"
+        app:showAsAction="never"
+        android:title="@string/bulk_banking_profile" />
+    <item
         android:id="@+id/menu_info"
         android:icon="@drawable/baseline_help_outline_24"
         app:showAsAction="always"

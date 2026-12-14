@@ -231,6 +231,8 @@
     <string name="settings_logging_level_error">Error-only</string>
 
     <!-- Bulk config wizard -->
+    <string name="bulk_banking_profile">Use the banking apps profile</string>
+    <string name="bulk_banking_profile_applied">Banking apps profile loaded: blacklist mode with all app presets and all settings presets</string>
     <string name="title_bulk_config_wizard">Bulk config wizard</string>
 
     <!-- About -->

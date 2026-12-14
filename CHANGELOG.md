@@ -1,5 +1,10 @@
 # Changelog
 
+## HMA-TS v1.1.1
+
+- Added: "Use the banking apps profile" in the bulk config wizard menu. It loads blacklist mode with every app preset and every settings preset, to configure banking and wallet apps in one go.
+- Added: a weekly check that opens an issue when HMA-OSS has new commits to sync (needs Issues enabled in the repository).
+
 ## HMA-TS v1.1.0
 
 - Synced with HMA-OSS `future` (December 2026): new version preparation with Android 17 and 18 support, an expanded `HMAService`, and updated translations.

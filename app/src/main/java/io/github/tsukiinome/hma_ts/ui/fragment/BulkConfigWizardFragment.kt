@@ -11,6 +11,16 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import dev.androidbroadcast.vbpd.viewBinding
 import icu.nullptr.hidemyapplist.common.JsonConfig
+import icu.nullptr.hidemyapplist.common.app_presets.AccessibilityAppsPreset
+import icu.nullptr.hidemyapplist.common.app_presets.CustomROMPreset
+import icu.nullptr.hidemyapplist.common.app_presets.DetectorAppsPreset
+import icu.nullptr.hidemyapplist.common.app_presets.RootAppsPreset
+import icu.nullptr.hidemyapplist.common.app_presets.SDhizukuAppsPreset
+import icu.nullptr.hidemyapplist.common.app_presets.SuspiciousAppsPreset
+import icu.nullptr.hidemyapplist.common.app_presets.XposedModulesPreset
+import icu.nullptr.hidemyapplist.common.settings_presets.AccessibilityPreset
+import icu.nullptr.hidemyapplist.common.settings_presets.DeveloperOptionsPreset
+import icu.nullptr.hidemyapplist.common.settings_presets.InputMethodPreset
 import icu.nullptr.hidemyapplist.data.AppConstants
 import icu.nullptr.hidemyapplist.service.ConfigManager
 import icu.nullptr.hidemyapplist.service.PrefManager
@@ -105,6 +115,29 @@ class BulkConfigWizardFragment : Fragment(R.layout.fragment_bulk_config_wizard) 
 
     private fun onMenuOptionSelected(item: MenuItem) {
         when (item.itemId) {
+            R.id.menu_banking_profile -> {
+                // Blacklist mode with every app preset and every settings preset enabled,
+                // the setup that is usually needed by banking and wallet apps
+                viewModel.appConfig.value = JsonConfig.AppConfig(
+                    useWhitelist = false,
+                    excludeSystemApps = true,
+                    applyPresets = mutableSetOf(
+                        AccessibilityAppsPreset.NAME,
+                        CustomROMPreset.NAME,
+                        DetectorAppsPreset.NAME,
+                        RootAppsPreset.NAME,
+                        SDhizukuAppsPreset.NAME,
+                        SuspiciousAppsPreset.NAME,
+                        XposedModulesPreset.NAME,
+                    ),
+                    applySettingsPresets = mutableSetOf(
+                        AccessibilityPreset.NAME,
+                        DeveloperOptionsPreset.NAME,
+                        InputMethodPreset.NAME,
+                    ),
+                )
+                showToast(R.string.bulk_banking_profile_applied)
+            }
             R.id.menu_info -> {
                 startActivity(Intent(Intent.ACTION_VIEW).apply {
                     data = WikiUtils.bulkConfigWizardURL

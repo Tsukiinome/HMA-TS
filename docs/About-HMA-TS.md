@@ -129,6 +129,8 @@ The counters only count intercepted requests. Logs are grouped in five categorie
 
 Applies one configuration to several apps at once: select the apps, edit the configuration and press **Apply**.
 
+In the menu (three dots) of the wizard, **Use the banking apps profile** loads blacklist mode with every app preset and every settings preset enabled, which is the setup banking and wallet apps usually need. You can still edit it before applying.
+
 ## Limitations
 
 - HMA-TS cannot work with LSPatch, because it relies on system framework hooks.
