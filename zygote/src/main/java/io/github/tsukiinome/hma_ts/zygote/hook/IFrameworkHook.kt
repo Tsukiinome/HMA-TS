@@ -5,6 +5,7 @@ import icu.nullptr.hidemyapplist.common.Constants
 import icu.nullptr.hidemyapplist.common.settings_presets.ReplacementItem
 import io.github.tsukiinome.hma_ts.zygote.service.UserService
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logI
+import io.github.tsukiinome.hma_ts.zygote.util.PackageSettingsUtils.getPackagesForUid
 import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.binderLocalScope
 
 interface IFrameworkHook {
@@ -34,7 +35,7 @@ interface IFrameworkHook {
         if (callingUid == Constants.UID_SYSTEM) return arrayOf()
 
         return service.dataHolder.getOrPutUidPackageCache(callingUid) {
-            binderLocalScope { service.pms.getPackagesForUid(callingUid) }
+            binderLocalScope { getPackagesForUid(callingUid) }
         }
     }
 

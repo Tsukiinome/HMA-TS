@@ -1,6 +1,8 @@
 package io.github.tsukiinome.hma_ts.zygote.hook
 
+import android.os.Build
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
+import io.github.tsukiinome.hma_ts.zygote.util.PackageSettingsUtils.resolvePackageNames
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 
 class PmsHookPMN : IFrameworkHook {
@@ -28,12 +30,16 @@ class PmsHookPMN : IFrameworkHook {
                             "names: ${names.contentToString()}"
                 }
 
+                val applyNull = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+
                 var filteredEntryCount = 0
                 for (i in uids.indices) {
                     val name = names[i]?.takeIf { it.isNotEmpty() } ?: continue
-                    val pkg = if (name.startsWith("shared:")) name.removePrefix("shared:") else name
-                    if (callers.any { service.shouldHide(it, pkg) }) {
-                        names[i] = ""
+                    val queries = if (name.startsWith("shared:")) {
+                        resolvePackageNames(name.removePrefix("shared:")).toTypedArray()
+                    } else arrayOf(name)
+                    if (callers.any { service.shouldHideMultiple(it, *queries) }) {
+                        names[i] = if (applyNull) null else ""
                         filteredEntryCount++
                     }
                 }

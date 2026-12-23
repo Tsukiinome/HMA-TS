@@ -1,21 +1,41 @@
 package io.github.tsukiinome.hma_ts.zygote.hook
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.os.Binder
+import com.v7878.unsafe.Reflection.getDeclaredMethod
 import com.v7878.unsafe.invoke.EmulatedStackFrame
 import icu.nullptr.hidemyapplist.common.Constants
 import io.github.tsukiinome.hma_ts.zygote.service.HookData
+import io.github.tsukiinome.hma_ts.zygote.service.SystemServerHook
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logI
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
+import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.thisObject
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.DEVICE_POLICY_MANAGER_CLASS
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.DP_OWNERS_CLASS
 import java.util.concurrent.atomic.AtomicReference
 
+@SuppressLint("PrivateApi")
 class DpmHook : IFrameworkHook {
     override val TAG = "DpmHook"
 
     private val lastDPMApp: AtomicReference<String?> = AtomicReference(null)
+
+    private val getDeviceOwnerComponentMethod by lazy {
+        getDeclaredMethod(
+            SystemServerHook.classLoader.loadClass(DP_OWNERS_CLASS),
+            "getDeviceOwnerComponent",
+        ).apply { isAccessible = true }
+    }
+
+    private val getProfileOwnerComponentMethod by lazy {
+        getDeclaredMethod(
+            SystemServerHook.classLoader.loadClass(DP_OWNERS_CLASS),
+            "getProfileOwnerComponent",
+            Int::class.javaPrimitiveType,
+        ).apply { isAccessible = true }
+    }
 
     @Suppress("UNCHECKED_CAST")
     override fun load() {
@@ -62,6 +82,23 @@ class DpmHook : IFrameworkHook {
                     }
                     service.increasePMFilterCount(caller, amount)
                 }
+            }
+
+            hookAfter(
+                DP_OWNERS_CLASS,
+                "hasDeviceOwner",
+            ) { _, frame, hookData ->
+                hookData.result =
+                    getDeviceOwnerComponentMethod.invoke(frame.thisObject) != null
+            }
+
+            hookAfter(
+                DP_OWNERS_CLASS,
+                "hasProfileOwner",
+            ) { _, frame, hookData ->
+                val userId = frame.getArgument(1) as? Int ?: return@hookAfter
+                hookData.result =
+                    getProfileOwnerComponentMethod.invoke(frame.thisObject, userId) != null
             }
 
             hookAfter(

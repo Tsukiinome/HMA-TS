@@ -1,5 +1,14 @@
 # Changelog
 
+## HMA-TS v1.1.2
+
+- Synced with HMA-OSS `future` (35 commits, up to December 24, 2026).
+- Added: spoof for `ENABLED_NOTIFICATION_ASSISTANT`, an `AWSImplHook`, and a `removeClient` hook for Android 12+.
+- Improved: more detection fixes in the Accessibility and input method (subtype) hooks, fake user id and shared-uid checks, and enabled notification listeners leaks.
+- Improved: system packages that should not be hidden are now detected dynamically (new `PackageSettingsUtils`), plus a larger system app blacklist.
+- Fixed: a foreground service crash, an infinite memory filling issue, truncation of PMN results, and a `ComputerLocked` related issue.
+- Improved: less log spam, and support work for Android 17 QPR2 and Android 18 B2.
+
 ## HMA-TS v1.1.1
 
 - Added: "Use the banking apps profile" in the bulk config wizard menu. It loads blacklist mode with every app preset and every settings preset, to configure banking and wallet apps in one go.

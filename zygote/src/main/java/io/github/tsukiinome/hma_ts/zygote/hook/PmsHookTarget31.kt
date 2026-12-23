@@ -3,7 +3,7 @@ package io.github.tsukiinome.hma_ts.zygote.hook
 import android.os.Binder
 import android.os.Build
 import androidx.annotation.RequiresApi
-import io.github.tsukiinome.hma_ts.zygote.util.ServiceUtils.getPackageNameFromPackageSettings
+import io.github.tsukiinome.hma_ts.zygote.util.PackageSettingsUtils.getPackageName
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.APPS_FILTER_CLASS
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.PMS_COMPUTER_TRACKER_CLASS
@@ -78,7 +78,7 @@ class PmsHookTarget31 : PmsHookTargetBase() {
                     methodName,
                     hookData,
                     { frame.getArgument(1) as? Int },
-                    { getPackageNameFromPackageSettings(frame.getArgument(3)) },
+                    { getPackageName(frame.getArgument(3)) },
                     ::getPackagesForUidLocal,
                     true,
                 )
