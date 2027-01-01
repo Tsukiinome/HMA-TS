@@ -2,6 +2,7 @@ package io.github.tsukiinome.hma_ts.zygote.util
 
 object ZygoteConstants {
     const val SYSTEM_SERVER_CLASS = "com.android.server.SystemServer"
+    const val ZYGOTE_INIT_CLASS = "com.android.internal.os.ZygoteInit"
     const val COMPUTER_ENGINE_CLASS = "com.android.server.pm.ComputerEngine"
     const val PACKAGE_MANAGER_SERVICE_CLASS = "com.android.server.pm.PackageManagerService"
     const val PMS_COMPUTER_TRACKER_CLASS = $$"com.android.server.pm.PackageManagerService$ComputerTracker"
@@ -28,7 +29,13 @@ object ZygoteConstants {
     const val BROADCAST_QUEUE_IMPL_CLASS = "com.android.server.am.BroadcastQueueImpl"
     const val BROADCAST_PROCESS_QUEUE_CLASS = "com.android.server.am.BroadcastProcessQueue"
     const val USAGE_STATS_BINDER_SERVICE_CLASS = $$"com.android.server.usage.UsageStatsService$BinderService"
+    const val DEVICE_IDLE_CONTROLLER_BINDER_SERVICE_CLASS = $$"com.android.server.DeviceIdleController$BinderService"
+    const val STORAGE_STATS_SERVICE_CLASS = "com.android.server.usage.StorageStatsService"
+    const val NETWORK_STATS_COLLECTION_PRE_T_CLASS = "com.android.server.net.NetworkStatsCollection"
+    const val NETWORK_STATS_COLLECTION_T_CLASS = "android.net.NetworkStatsCollection"
     const val PERMISSION_MANAGER_SERVICE_CLASS = "com.android.server.pm.permission.PermissionManagerService"
+    const val PERMISSION_MANAGER_SERVICE_IMPL_CLASS =
+        $$"com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl"
     const val DEVICE_POLICY_MANAGER_CLASS = "com.android.server.devicepolicy.DevicePolicyManagerService"
     const val DP_OWNERS_CLASS = "com.android.server.devicepolicy.Owners"
     const val ACCOUNT_MANAGER_SERVICE_CLASS = "com.android.server.accounts.AccountManagerService"
@@ -36,6 +43,8 @@ object ZygoteConstants {
     const val PACKAGE_INSTALLER_SERVICE_CLASS = "com.android.server.pm.PackageInstallerService"
     const val INSTALLER_CLASS = "com.android.server.pm.Installer"
     const val APP_WIDGET_SERVICE_IMPL_CLASS = "com.android.server.appwidget.AppWidgetServiceImpl"
+    const val PACKAGE_INSTALLER_SESSION_CLASS = "com.android.server.pm.PackageInstallerSession"
+    const val PACKAGE_MANAGER_EXCEPTION_CLASS = "com.android.server.pm.PackageManagerException"
 
     const val CONSTRUCTOR_METHOD_NAME = "<init>"
 
@@ -46,4 +55,10 @@ object ZygoteConstants {
     const val GBOARD_CLASS_NAME = "com.android.inputmethod.latin.LatinIME"
 
     const val PARAMETER_COUNT_UNKNOWN = -1
+
+    const val INSTALL_FAILED_INVALID_APK = -2
+    const val MISSING_EXISTING_BASE_PACKAGE = "Missing existing base package"
+
+    const val ENFORCE_CROSS_USER_MSG_GPI = "get package info"
+    const val ENFORCE_CROSS_USER_MSG_GAI = "get application info"
 }

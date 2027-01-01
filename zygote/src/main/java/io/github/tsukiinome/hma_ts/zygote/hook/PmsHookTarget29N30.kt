@@ -5,22 +5,42 @@ import android.content.ComponentName
 import android.content.IntentFilter
 import icu.nullptr.hidemyapplist.common.Utils.getCallingUser
 import io.github.tsukiinome.hma_ts.zygote.service.SystemServerHook
+import io.github.tsukiinome.hma_ts.zygote.util.CrossUserUtils.enforceCrossUserPermissionNoThrow
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logD
 import io.github.tsukiinome.hma_ts.zygote.util.Logcat.logI
 import io.github.tsukiinome.hma_ts.zygote.util.PackageSettingsUtils.getPreferredActivities
+import io.github.tsukiinome.hma_ts.zygote.util.UserManagerUtils.isUserExists
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getArgument
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.getObjectField
 import io.github.tsukiinome.hma_ts.zygote.util.ZLUtils.thisObject
+import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.ENFORCE_CROSS_USER_MSG_GAI
+import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.ENFORCE_CROSS_USER_MSG_GPI
 import io.github.tsukiinome.hma_ts.zygote.util.ZygoteConstants.PACKAGE_MANAGER_SERVICE_CLASS
 
 abstract class PmsHookTarget29N30 : PmsHookTargetBase() {
 
     override fun load() {
         hooker.apply {
-            hookAfter(
+            hookBefore(
                 PACKAGE_MANAGER_SERVICE_CLASS,
                 "getPackageInfoInternal",
             ) { methodName, frame, hookData ->
+                val userId = frame.getArgument(5) as? Int ?: 0
+                if (!isUserExists(userId)) {
+                    hookData.result = null
+                    return@hookBefore
+                }
+                val flags = frame.getArgument(3) as? Int ?: 0
+                val valid = enforceCrossUserPermissionNoThrow(
+                    getObjectField(frame.thisObject, "mPermissionManager")!!,
+                    userId, ENFORCE_CROSS_USER_MSG_GPI, hookData,
+                    (flags.toLong() and 0x400000L) != 0L,
+                    false,
+                )
+                if (!valid) {
+                    return@hookBefore
+                }
+
                 applyPackageHiding(
                     methodName,
                     hookData,
@@ -31,10 +51,26 @@ abstract class PmsHookTarget29N30 : PmsHookTargetBase() {
                 )
             }
 
-            hookAfter(
+            hookBefore(
                 PACKAGE_MANAGER_SERVICE_CLASS,
                 "getApplicationInfoInternal",
             ) { methodName, frame, hookData ->
+                val userId = frame.getArgument(4) as? Int ?: 0
+                if (!isUserExists(userId)) {
+                    hookData.result = null
+                    return@hookBefore
+                }
+                val flags = frame.getArgument(2) as? Int ?: 0
+                val valid = enforceCrossUserPermissionNoThrow(
+                    getObjectField(frame.thisObject, "mPermissionManager")!!,
+                    userId, ENFORCE_CROSS_USER_MSG_GAI, hookData,
+                    (flags.toLong() and 0x400000L) != 0L,
+                    true,
+                )
+                if (!valid) {
+                    return@hookBefore
+                }
+
                 applyPackageHiding(
                     methodName,
                     hookData,

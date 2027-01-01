@@ -1,6 +1,6 @@
 package io.github.tsukiinome.hma_ts.zygote.service
 
-import icu.nullptr.hidemyapplist.common.CollectionUtils.removeIf
+import icu.nullptr.hidemyapplist.common.CollectionUtils.removeIfWithCount
 import icu.nullptr.hidemyapplist.common.FilterHolder
 import icu.nullptr.hidemyapplist.common.PresetCache
 import icu.nullptr.hidemyapplist.common.RiskyPackageUtils
@@ -45,10 +45,14 @@ class HMAServiceDataHolder {
 
     fun findCallerByUid(uid: Int) = uidHideCache[uid]?.caller
 
-    fun shouldHideFromUid(uid: Int, query: String?): Boolean? {
-        if (query == null) return null
+    fun shouldHideFromUid(uid: Int, query: String?): Boolean {
+        if (query == null) return false
 
         return uidHideCache[uid]?.queries?.contains(query) == true
+    }
+
+    fun shouldHideFromUidMultiple(uid: Int, vararg queries: String) = queries.any {
+        shouldHideFromUid(uid, it)
     }
 
     fun putShouldHideUidCache(uid: Int, caller: String, query: String) {
@@ -104,7 +108,7 @@ class HMAServiceDataHolder {
     val totalFilterCount get() = synchronized(filterCountLock) { filterHolder.totalCount }
 
     fun removeFilterCountsNotIn(keys: Collection<String>) = synchronized(filterCountLock) {
-        filterHolder.filterCounts.removeIf { key, _ -> !keys.contains(key) }
+        filterHolder.filterCounts.removeIfWithCount { key, _ -> !keys.contains(key) }
     }
 
     fun clearFilterCounts() = synchronized(filterCountLock) {
@@ -127,5 +131,5 @@ class HMAServiceDataHolder {
     }
 
     fun removeUidFromPackageCache(packageName: String) =
-        uidPackagesCache.removeIf { _, packages -> packageName in packages }
+        uidPackagesCache.removeIfWithCount { _, packages -> packageName in packages }
 }

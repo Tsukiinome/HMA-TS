@@ -1,5 +1,13 @@
 # Changelog
 
+## HMA-TS v1.1.3
+
+- Synced with HMA-OSS `future` (35 commits). The manager install and launch logic now lives in a shared `manager.sh` used by `action.sh` and the installer, with fixes for devices with headless system user mode (HSUM).
+- Added: `DeviceIdleControllerHook`, plus cross-user and local services helpers.
+- Fixed: a package existence side-channel with `MODE_INHERIT_EXISTING`, a gap in oplus ROMs, Googlebook OS compatibility, late-load mode issues, and fragment crashes in the backup and restore screen.
+- Improved: backups now ignore `disabledHooks` and edit the default config on restore.
+- Improved: performance work in logging, hooks and `common` (fewer allocations and less aggressive inlining), and the hook no longer runs the original method when a throwable was already captured.
+
 ## HMA-TS v1.1.2
 
 - Synced with HMA-OSS `future` (35 commits, up to December 24, 2026).

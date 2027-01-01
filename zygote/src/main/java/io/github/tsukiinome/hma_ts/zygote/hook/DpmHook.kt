@@ -3,6 +3,7 @@ package io.github.tsukiinome.hma_ts.zygote.hook
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.os.Binder
+import android.os.Build
 import com.v7878.unsafe.Reflection.getDeclaredMethod
 import com.v7878.unsafe.invoke.EmulatedStackFrame
 import icu.nullptr.hidemyapplist.common.Constants
@@ -124,6 +125,20 @@ class DpmHook : IFrameworkHook {
                 "getProfileOwnerPackage",
                 hook = ::applyOwnerPackageHiding,
             )
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                hookBefore(
+                    DEVICE_POLICY_MANAGER_CLASS,
+                    "isPackageAllowedToAccessCalendarForUser",
+                    2,
+                ) { methodName, frame, hookData ->
+                    applyDPMPackageHiding(
+                        methodName,
+                        hookData,
+                        false,
+                    ) { frame.getArgument(1) as? String }
+                }
+            }
         }
     }
 
@@ -158,7 +173,7 @@ class DpmHook : IFrameworkHook {
 
         val targetApp = getTargetApp() ?: return
 
-        if (dataHolder.shouldHideFromUid(callingUid, targetApp) == true) {
+        if (dataHolder.shouldHideFromUid(callingUid, targetApp)) {
             hookData.result = valueForHiding
             service.increasePMFilterCount(callingUid)
             logD(TAG) { "@$methodName caller cache: $callingUid, target: $targetApp" }

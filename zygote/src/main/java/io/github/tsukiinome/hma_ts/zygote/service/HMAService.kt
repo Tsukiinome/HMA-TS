@@ -39,6 +39,7 @@ import io.github.tsukiinome.hma_ts.zygote.hook.ActivityHook
 import io.github.tsukiinome.hma_ts.zygote.hook.AppDataIsolationHook
 import io.github.tsukiinome.hma_ts.zygote.hook.BroadcastHook
 import io.github.tsukiinome.hma_ts.zygote.hook.ContentProviderHook
+import io.github.tsukiinome.hma_ts.zygote.hook.DeviceIdleControllerHook
 import io.github.tsukiinome.hma_ts.zygote.hook.DpmHook
 import io.github.tsukiinome.hma_ts.zygote.hook.IFrameworkHook
 import io.github.tsukiinome.hma_ts.zygote.hook.ImmHook
@@ -348,6 +349,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
         frameworkHooks.add(DpmHook())
         frameworkHooks.add(PmsHookPMN())
         frameworkHooks.add(AccountManagerHook())
+        frameworkHooks.add(DeviceIdleControllerHook())
 
         // this detection is fixed at QPR2 Beta6, thanks avira for finding this
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN ||
